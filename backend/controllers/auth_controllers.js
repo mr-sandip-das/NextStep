@@ -20,14 +20,24 @@ try {
     }
   
     const hashPass=await bcrypt.hash(password,10);
-    console.log(hashPass);
-  
-    const newData=await User.create({
-      name,
-      email:email.toLowerCase(),
-      password:hashPass,
-      role
-    })
+    var newData;
+    if (role=="teacher") {
+      newData=await User.create({
+        name,
+        email:email.toLowerCase(),
+        password:hashPass,
+        role,
+        status:"pending"
+      })
+    }
+    else{
+      newData=await User.create({
+        name,
+        email:email.toLowerCase(),
+        password:hashPass,
+        role
+      })
+    }
   
     resp.status(201).json({
       success:true,
