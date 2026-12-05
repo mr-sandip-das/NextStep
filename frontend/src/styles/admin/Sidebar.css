@@ -1,0 +1,464 @@
+
+/* =========================================
+   ADMIN SIDEBAR - SIMPLE NAVY DESIGN
+========================================= */
+
+.admin-layout {
+    --admin-sidebar-width: 260px;
+    --admin-transition: 0.25s ease;
+
+    min-height: 100vh;
+    background: #F4F7FC;
+    font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+}
+
+.admin-layout *,
+.admin-layout *::before,
+.admin-layout *::after {
+    box-sizing: border-box;
+}
+
+.admin-layout a {
+    text-decoration: none;
+}
+
+.admin-layout ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Main content */
+
+.admin-main {
+    min-height: 100vh;
+    margin-left: var(--admin-sidebar-width);
+    transition: margin-left var(--admin-transition);
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.admin-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 1100;
+
+    display: flex;
+    flex-direction: column;
+
+    width: var(--admin-sidebar-width);
+    height: 100vh;
+
+    color: #DCE8F8;
+    background: #142F53;
+
+    border-right: 1px solid #244367;
+
+    transition: transform var(--admin-transition);
+}
+
+/* =========================================
+   LOGO - WHITE BACKGROUND
+========================================= */
+
+.admin-sidebar__head {
+    min-height: 74px;
+    padding: 0px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: #FFFFFF;
+    border-bottom: 1px solid #E8EDF4;
+}
+
+.admin-sidebar__logo {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 54px;
+}
+
+.admin-sidebar__logo img {
+    display: block;
+    width: auto;
+    max-width: 190px;
+    height: 60px;
+    object-fit: contain;
+}
+
+.admin-sidebar__close {
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    color: #334155;
+    background: #F1F5F9;
+
+    border: 1px solid #E2E8F0;
+    border-radius: 7px;
+
+    cursor: pointer;
+}
+
+.admin-sidebar__close svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.admin-sidebar__nav {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+
+    padding: 22px 13px;
+
+    scrollbar-width: thin;
+    scrollbar-color: #466487 transparent;
+}
+
+.admin-sidebar__nav::-webkit-scrollbar {
+    width: 5px;
+}
+
+.admin-sidebar__nav::-webkit-scrollbar-thumb {
+    background: #466487;
+    border-radius: 10px;
+}
+
+/* Section title */
+
+.admin-sidebar__label {
+    margin: 0 0 12px;
+    padding: 0 12px;
+
+    color: #9CB2CD;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.admin-sidebar__label--system {
+    margin-top: 26px;
+}
+
+/* Menu list */
+
+.admin-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* =========================================
+   MAIN MENU LINKS
+========================================= */
+
+.admin-menu__link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    min-height: 43px;
+    padding: 10px 12px;
+
+    color: #C5D3E5;
+    background: transparent;
+
+    border: 1px solid transparent;
+    border-radius: 6px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.admin-menu__link > svg:first-child {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+
+    fill: none;
+    stroke: #A5BAD3;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.admin-menu__link:hover {
+    color: #FFFFFF;
+    background: #203F67;
+}
+
+.admin-menu__link:hover > svg:first-child {
+    stroke: #FFFFFF;
+}
+
+/* Active menu */
+
+.admin-menu__link.is-active {
+    color: #FFFFFF;
+    background: #2862A0;
+    border-color: #3977B8;
+
+    font-weight: 600;
+}
+
+.admin-menu__link.is-active > svg:first-child {
+    stroke: #FFFFFF;
+}
+
+/* Notification */
+
+.admin-menu__pill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 20px;
+    height: 20px;
+    margin-left: auto;
+    padding: 0 6px;
+
+    color: #FFFFFF;
+    background: #E65368;
+
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* =========================================
+   DROPDOWN MENU
+========================================= */
+
+.admin-menu__group {
+    width: 100%;
+}
+
+.admin-menu__group summary {
+    list-style: none;
+    user-select: none;
+}
+
+.admin-menu__group summary::-webkit-details-marker {
+    display: none;
+}
+
+.admin-menu__chevron {
+    width: 15px !important;
+    height: 15px !important;
+    margin-left: auto;
+
+    fill: none !important;
+    stroke: #9CB2CD !important;
+    stroke-width: 2;
+
+    transition: transform 0.2s ease;
+}
+
+/* Parent active when a submenu page is open */
+
+.admin-menu__group.is-active > summary {
+    color: #FFFFFF;
+    background: #2862A0;
+    border-color: #3977B8;
+}
+
+.admin-menu__group.is-active > summary > svg:first-child {
+    stroke: #FFFFFF;
+}
+
+.admin-menu__group[open] > summary .admin-menu__chevron {
+    transform: rotate(180deg);
+}
+
+/* =========================================
+   SUBMENU
+========================================= */
+
+.admin-submenu {
+    margin: 5px 0 8px 21px;
+    padding: 3px 0 3px 13px;
+
+    border-left: 1px solid #496786;
+}
+
+.admin-submenu li {
+    margin: 3px 0;
+}
+
+.admin-submenu a {
+    display: block;
+    padding: 9px 11px;
+
+    color: #B8C9DD;
+    background: transparent;
+
+    border-radius: 5px;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    transition: 0.2s ease;
+}
+
+.admin-submenu a:hover {
+    color: #FFFFFF;
+    background: #203F67;
+}
+
+/* Active submenu */
+
+.admin-submenu a.is-active {
+    color: #FFFFFF;
+    background: #2862A0;
+    font-weight: 600;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.admin-sidebar__foot {
+    flex-shrink: 0;
+    padding: 13px;
+
+    background: #102744;
+    border-top: 1px solid #294665;
+}
+
+.admin-menu__link--logout {
+    color: #C5D3E5;
+}
+
+.admin-menu__link--logout:hover {
+    color: #FFFFFF;
+    background: #653A4A;
+}
+
+.admin-menu__link--logout:hover > svg:first-child {
+    stroke: #FFFFFF;
+}
+
+.admin-sidebar__version {
+    margin-top: 13px;
+    color: #8FA7C2;
+
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+.admin-sidebar__version span {
+    padding: 0 4px;
+    color: #60A5FA;
+}
+
+/* =========================================
+   OVERLAY
+========================================= */
+
+.admin-overlay {
+    display: none;
+}
+
+/* =========================================
+   DESKTOP TOGGLE
+========================================= */
+
+body.admin-sidebar-toggled .admin-sidebar {
+    transform: translateX(-100%);
+}
+
+body.admin-sidebar-toggled .admin-main {
+    margin-left: 0;
+}
+
+/* =========================================
+   TABLET & MOBILE
+========================================= */
+
+@media (max-width: 992px) {
+    .admin-sidebar {
+        width: 270px;
+        max-width: 86vw;
+        transform: translateX(-100%);
+    }
+
+    .admin-sidebar__close {
+        display: flex;
+    }
+
+    .admin-main {
+        margin-left: 0;
+    }
+
+    body.admin-sidebar-toggled .admin-sidebar {
+        transform: translateX(0);
+    }
+
+    .admin-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 1050;
+
+        display: block;
+
+        background: rgba(15, 23, 42, 0.45);
+
+        opacity: 0;
+        visibility: hidden;
+
+        transition: 0.25s ease;
+    }
+
+    body.admin-sidebar-toggled .admin-overlay {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+/* Small mobile */
+
+@media (max-width: 480px) {
+    .admin-sidebar {
+        width: 270px;
+        max-width: 88vw;
+    }
+
+    .admin-sidebar__head {
+        min-height: 74px;
+        padding: 10px 15px;
+    }
+
+    .admin-sidebar__logo img {
+        height: 40px;
+    }
+
+    .admin-sidebar__nav {
+        padding: 17px 11px;
+    }
+}
