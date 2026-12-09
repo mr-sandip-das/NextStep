@@ -3,8 +3,8 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken"
 const register=async (req,resp)=>{
 try {
-    const {name,role,email,password}=req.body;
-    if(!name || !role || !email || !password ){
+    const {name,role,email,password,phone}=req.body;
+    if(!name || !role || !email || !password || !phone){
       return resp.json({
           success:false,
           message:"Require all Field"
@@ -27,6 +27,7 @@ try {
         email:email.toLowerCase(),
         password:hashPass,
         role,
+        phone,
         status:"pending"
       })
     }
@@ -35,14 +36,15 @@ try {
         name,
         email:email.toLowerCase(),
         password:hashPass,
-        role
+        role,
+        phone
       })
     }
   
     resp.status(201).json({
       success:true,
       message:"Registration Process successfully Done",
-      daya:{
+      data:{
         Name:newData.name,
         Email:newData.email,
         Role:newData.role
@@ -107,7 +109,9 @@ const login=async (req,resp)=>{
 
     resp.status(200).json({
       success:true,
-      message:"Login Successfully"
+      message:"Login Successfully",
+      data:existUser
+      
     })
    
   } catch (error){

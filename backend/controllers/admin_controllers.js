@@ -20,7 +20,7 @@ try {
 }
 }
 
-// fetch Teachers
+// fetch panding Teachers
 const pendingTeachers=async (req,resp)=>{
 try {
     const allData=await User.find({status:"pending"});
@@ -129,14 +129,6 @@ const deleteCategorie=async (req,resp)=>{
     }
 
 }
-
-
-
-
-
-
-
-
 
 
 export {
