@@ -5,18 +5,15 @@ import MainRoutes from "./MainRoutes.jsx";
 import AdminRoutes from "./AdminRoutes.jsx";
 
 function AppRoutes() {
-    return (
-        <Routes>
+  return (
+    <Routes>
+      {/* Admin Panel */}
+      <Route path="/admin/*" element={<AdminRoutes />} />
 
-            {/* Main Website */}
-            <Route path="/*" element={<MainRoutes />} />
-
-            {/* Admin Panel */}
-            <Route path="/admin/*" element={<AdminRoutes />} />
-
-
-        </Routes>
-    );
+      {/* Main Website */}
+      <Route path="/*" element={<MainRoutes />} />
+    </Routes>
+  );
 }
 
 export default AppRoutes;

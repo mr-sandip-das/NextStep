@@ -54,7 +54,7 @@
     color: #DCE8F8;
     background: #142F53;
 
-    border-right: 1px solid #244367;
+    border-right: 1px solid rgb(211, 223, 239);
 
     transition: transform var(--admin-transition);
 }

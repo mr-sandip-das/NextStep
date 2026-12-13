@@ -1,5 +1,5 @@
 
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import "../../styles/admin/Sidebar.css";
 
 function Sidebar() {
@@ -30,9 +30,13 @@ function Sidebar() {
 
         {/* Logo */}
         <div className="admin-sidebar__head">
-          <a href="/admin" className="admin-sidebar__logo">
+          <Link
+            to="/admin"
+            className="admin-sidebar__logo"
+            onClick={closeSidebar}
+          >
             <img src="/nextstep_new_logo.png" alt="NextStep" />
-          </a>
+          </Link>
 
           <button
             type="button"
@@ -55,8 +59,8 @@ function Sidebar() {
 
             {/* Dashboard */}
             <li>
-              <a
-                href="/admin"
+              <Link
+                to="/admin"
                 className={linkClass("/admin")}
                 onClick={closeSidebar}
               >
@@ -67,40 +71,21 @@ function Sidebar() {
                   <rect x="3" y="14" width="7" height="7" rx="1.5" />
                 </svg>
                 <span>Dashboard</span>
-              </a>
+              </Link>
             </li>
-
-            {/* Courses */}
-            {/* <li>
-              <details className={groupClass(["/admin/courses"])} open={isGroupActive(["/admin/courses"])}>
-                <summary className="admin-menu__link">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-                  </svg>
-                  <span>Courses</span>
-                  <svg className="admin-menu__chevron" viewBox="0 0 24 24">
-                    <path d="m6 9 6 6 6-6" />
-                  </svg>
-                </summary>
-
-                <ul className="admin-submenu">
-                  <li>
-                    <a href="/admin/courses" className={linkClass("/admin/courses")} onClick={closeSidebar}>
-                      All Courses
-                    </a>
-                  </li>
-                  <li>
-                    <a href="/admin/courses/add" className={linkClass("/admin/courses/add")} onClick={closeSidebar}>
-                      Add Course
-                    </a>
-                  </li>
-                </ul>
-              </details>
-            </li> */}
 
             {/* Categories */}
             <li>
-              <details className={groupClass(["/admin/categories"])} open={isGroupActive(["/admin/categories"])}>
+              <details
+                className={groupClass([
+                  "/admin/all_category",
+                  "/admin/add_category"
+                ])}
+                open={isGroupActive([
+                  "/admin/all_category",
+                  "/admin/add_category"
+                ])}
+              >
                 <summary className="admin-menu__link">
                   <svg viewBox="0 0 24 24">
                     <path d="m12 2 10 5-10 5L2 7z M2 17l10 5 10-5 M2 12l10 5 10-5" />
@@ -113,14 +98,23 @@ function Sidebar() {
 
                 <ul className="admin-submenu">
                   <li>
-                    <a href="/admin/categories" className={linkClass("/admin/categories")} onClick={closeSidebar}>
+                    <Link
+                      to="/admin/all_category"
+                      className={linkClass("/admin/all_category")}
+                      onClick={closeSidebar}
+                    >
                       All Categories
-                    </a>
+                    </Link>
                   </li>
+
                   <li>
-                    <a href="/admin/categories/add" className={linkClass("/admin/categories/add")} onClick={closeSidebar}>
+                    <Link
+                      to="/admin/add_category"
+                      className={linkClass("/admin/add_category")}
+                      onClick={closeSidebar}
+                    >
                       Add Category
-                    </a>
+                    </Link>
                   </li>
                 </ul>
               </details>
@@ -128,7 +122,16 @@ function Sidebar() {
 
             {/* Students */}
             <li>
-              <details className={groupClass(["/admin/students"])} open={isGroupActive(["/admin/students"])}>
+              <details
+                className={groupClass([
+                  "/admin/all_student",
+                  "/admin/add_student"
+                ])}
+                open={isGroupActive([
+                  "/admin/all_student",
+                  "/admin/add_student"
+                ])}
+              >
                 <summary className="admin-menu__link">
                   <svg viewBox="0 0 24 24">
                     <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M22 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75" />
@@ -141,14 +144,23 @@ function Sidebar() {
 
                 <ul className="admin-submenu">
                   <li>
-                    <a href="/admin/students" className={linkClass("/admin/students")} onClick={closeSidebar}>
+                    <Link
+                      to="/admin/all_student"
+                      className={linkClass("/admin/all_student")}
+                      onClick={closeSidebar}
+                    >
                       All Students
-                    </a>
+                    </Link>
                   </li>
+
                   <li>
-                    <a href="/admin/students/add" className={linkClass("/admin/students/add")} onClick={closeSidebar}>
+                    <Link
+                      to="/admin/add_student"
+                      className={linkClass("/admin/add_student")}
+                      onClick={closeSidebar}
+                    >
                       Add Student
-                    </a>
+                    </Link>
                   </li>
                 </ul>
               </details>
@@ -156,7 +168,16 @@ function Sidebar() {
 
             {/* Teachers */}
             <li>
-              <details className={groupClass(["/admin/teachers"])} open={isGroupActive(["/admin/teachers"])}>
+              <details
+                className={groupClass([
+                  "/admin/all_teacher",
+                  "/admin/add_teacher"
+                ])}
+                open={isGroupActive([
+                  "/admin/all_teacher",
+                  "/admin/add_teacher"
+                ])}
+              >
                 <summary className="admin-menu__link">
                   <svg viewBox="0 0 24 24">
                     <path d="m22 10-10-5-10 5 10 5z M6 12v5c3 3 9 3 12 0v-5 M22 10v6" />
@@ -169,91 +190,27 @@ function Sidebar() {
 
                 <ul className="admin-submenu">
                   <li>
-                    <a href="/admin/teachers" className={linkClass("/admin/teachers")} onClick={closeSidebar}>
+                    <Link
+                      to="/admin/all_teacher"
+                      className={linkClass("/admin/all_teacher")}
+                      onClick={closeSidebar}
+                    >
                       All Teachers
-                    </a>
+                    </Link>
                   </li>
+
                   <li>
-                    <a href="/admin/teachers/add" className={linkClass("/admin/teachers/add")} onClick={closeSidebar}>
+                    <Link
+                      to="/admin/add_teacher"
+                      className={linkClass("/admin/add_teacher")}
+                      onClick={closeSidebar}
+                    >
                       Add Teacher
-                    </a>
+                    </Link>
                   </li>
                 </ul>
               </details>
             </li>
-
-            {/* Enrollments */}
-            {/* <li>
-              <details className={groupClass(["/admin/enrollments"])} open={isGroupActive(["/admin/enrollments"])}>
-                <summary className="admin-menu__link">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2 M9 2h6v4H9z M9 14l2 2 4-4" />
-                  </svg>
-                  <span>Enrollments</span>
-                  <svg className="admin-menu__chevron" viewBox="0 0 24 24">
-                    <path d="m6 9 6 6 6-6" />
-                  </svg>
-                </summary>
-
-                <ul className="admin-submenu">
-                  <li>
-                    <a href="/admin/enrollments" className={linkClass("/admin/enrollments")} onClick={closeSidebar}>
-                      All Enrollments
-                    </a>
-                  </li>
-                  <li>
-                    <a href="/admin/enrollments/pending" className={linkClass("/admin/enrollments/pending")} onClick={closeSidebar}>
-                      Pending Requests
-                    </a>
-                  </li>
-                </ul>
-              </details>
-            </li> */}
-
-            {/* Payments */}
-            {/* <li>
-              <details className={groupClass(["/admin/payments"])} open={isGroupActive(["/admin/payments"])}>
-                <summary className="admin-menu__link">
-                  <svg viewBox="0 0 24 24">
-                    <rect x="2" y="4" width="20" height="16" rx="2" />
-                    <path d="M2 10h20" />
-                  </svg>
-                  <span>Payments</span>
-                  <svg className="admin-menu__chevron" viewBox="0 0 24 24">
-                    <path d="m6 9 6 6 6-6" />
-                  </svg>
-                </summary>
-
-                <ul className="admin-submenu">
-                  <li>
-                    <a href="/admin/payments" className={linkClass("/admin/payments")} onClick={closeSidebar}>
-                      All Payments
-                    </a>
-                  </li>
-                  <li>
-                    <a href="/admin/payments/refunds" className={linkClass("/admin/payments/refunds")} onClick={closeSidebar}>
-                      Refunds
-                    </a>
-                  </li>
-                </ul>
-              </details>
-            </li> */}
-
-            {/* Contact Messages */}
-            {/* <li>
-              <a
-                href="/admin/messages"
-                className={linkClass("/admin/messages")}
-                onClick={closeSidebar}
-              >
-                <svg viewBox="0 0 24 24">
-                  <rect x="2" y="4" width="20" height="16" rx="2" />
-                  <path d="m22 6-10 7L2 6" />
-                </svg>
-                <span>Contact Messages</span>
-                <b className="admin-menu__pill">3</b>
-              </a>
-            </li> */}
 
           </ul>
 
@@ -263,31 +220,41 @@ function Sidebar() {
 
           <ul className="admin-menu">
 
-            <li>
-              <a href="/admin/reports" className={linkClass("/admin/reports")} onClick={closeSidebar}>
+            {/* Reports */}
+            {/* <li>
+              <Link
+                to="/admin/reports"
+                className={linkClass("/admin/reports")}
+                onClick={closeSidebar}
+              >
                 <svg viewBox="0 0 24 24">
                   <path d="M18 20V10M12 20V4M6 20v-6" />
                 </svg>
                 <span>Reports & Analytics</span>
-              </a>
-            </li>
+              </Link>
+            </li> */}
 
-            <li>
-              <a href="/admin/settings" className={linkClass("/admin/settings")} onClick={closeSidebar}>
+            {/* Settings */}
+            {/* <li>
+              <Link
+                to="/admin/settings"
+                className={linkClass("/admin/settings")}
+                onClick={closeSidebar}
+              >
                 <svg viewBox="0 0 24 24">
                   <path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 2.94-.08-.02a1.7 1.7 0 0 0-1.76.57l-.05.07h-3.4l-.04-.08a1.7 1.7 0 0 0-1.49-1.02l-.09-.01-2.94-1.7.02-.08a1.7 1.7 0 0 0-.57-1.76l-.07-.05v-3.4l.08-.04a1.7 1.7 0 0 0 1.02-1.49l.01-.09 1.7-2.94.08.02a1.7 1.7 0 0 0 1.76-.57l.05-.07h3.4l.04.08a1.7 1.7 0 0 0 1.49 1.02l.09.01 2.94 1.7-.02.08a1.7 1.7 0 0 0 .57 1.76l.07.05v3.4z" />
                 </svg>
                 <span>Settings</span>
-              </a>
-            </li>
+              </Link>
+            </li> */}
 
           </ul>
         </nav>
 
         {/* Footer */}
         <div className="admin-sidebar__foot">
-          <a
-            href="/login?role=admin"
+          <Link
+            to="/login?role=admin"
             className={linkClass("/login")}
             onClick={closeSidebar}
           >
@@ -295,7 +262,7 @@ function Sidebar() {
               <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4 M16 17l5-5-5-5 M21 12H9" />
             </svg>
             <span>Logout</span>
-          </a>
+          </Link>
 
           <div className="admin-sidebar__version">
             NEXTSTEP ADMIN <span>•</span> v1.0
